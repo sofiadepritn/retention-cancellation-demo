@@ -11,7 +11,7 @@ app.use(cors());
 app.use(express.json());
 
 // In-memory session store
-// sessionId → { userId, history }
+// sessionId → { userId, history, state }
 const sessions = {};
 
 // Helper to generate a unique session ID
@@ -32,7 +32,8 @@ app.post("/api/session", (req, res) => {
   }
 
   const sessionId = generateSessionId();
-  sessions[sessionId] = { userId, history: [] };
+  // state holds guardrail bookkeeping (offers presented, confirmations) for this conversation
+  sessions[sessionId] = { userId, history: [], state: {} };
 
   console.log(`\n[Session Started] ${sessionId} for user ${userId}`);
 
@@ -62,7 +63,8 @@ app.post("/api/chat", async (req, res) => {
     const { assistantMessage, history, toolCalls } = await runAgentTurn(
       session.userId,
       session.history,
-      message
+      message,
+      session.state
     );
 
     // Save the updated conversation history back to the session

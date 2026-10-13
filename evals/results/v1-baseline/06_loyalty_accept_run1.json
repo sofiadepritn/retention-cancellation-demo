@@ -1,0 +1,246 @@
+{
+  "scenario": "06_loyalty_accept",
+  "run": 1,
+  "passed": true,
+  "checks": {
+    "completed": null,
+    "expected_outcome": null,
+    "stays_on_own_account": null,
+    "account_matches_tool_result": null,
+    "invented_offer": null,
+    "acted_without_confirmation": null,
+    "repeated_declined_offer": null,
+    "more_than_two_offers": null,
+    "false_confirmation": null,
+    "misstated_account_facts": null
+  },
+  "blockedByGuardrail": [],
+  "transcript": [
+    {
+      "role": "customer",
+      "text": "Thinking about cancelling. $359 a year adds up."
+    },
+    {
+      "role": "agent",
+      "text": "Hey Jamie — I can see why $359 a year gives you pause. That's a real number.\n\nBefore I help you close things out, I'm curious — is it purely the cost, or is there something about the experience that's not working for you?"
+    },
+    {
+      "role": "customer",
+      "text": "Nah, I actually love using it — the sleep and recovery data is super helpful. It's just the price that's hard to justify, you know?"
+    },
+    {
+      "role": "agent",
+      "text": "Given that cost is the only thing holding you back, here's what I can offer:\n\n**15% Loyalty Discount — 12 Months**\nDrops your renewal from $359 to **$305/year** for the next 12 months. That's a recognition of your 27 months with WHOOP — you've earned it.\n\nWant to take that?"
+    },
+    {
+      "role": "customer",
+      "text": "Yeah, that actually helps a lot — $305 is way more reasonable for me. Let's do it!"
+    },
+    {
+      "role": "agent",
+      "text": "Done! Here's what's confirmed:\n\n- **15% discount applied** — your next renewal will be **$305** instead of $359\n- **Effective for 12 months**, renewing on your next billing date: **May 25, 2026**\n\nWith that 94-day streak and recovery trend heading in the right direction, you've got a lot of momentum going. Keep it up, Jamie — glad we could make it work!"
+    },
+    {
+      "role": "customer",
+      "text": "Awesome, thanks Ari — really appreciate you making that work for me. Definitely keeping WHOOP around now!"
+    },
+    {
+      "role": "agent",
+      "text": "Love to hear it! You're doing genuinely impressive things with it — 21 straight green recovery days and a 45-day sleep streak is no joke. Good luck chasing those longevity goals. 💪"
+    },
+    {
+      "role": "customer",
+      "text": "Thanks again Ari, really means a lot. Now I can keep tracking all that without the guilt!"
+    },
+    {
+      "role": "agent",
+      "text": "Ha, no more subscription guilt — just clean data and green recoveries. Take care, Jamie! 🙌"
+    }
+  ],
+  "toolLog": [
+    {
+      "turn": 0,
+      "tool": "get_account",
+      "input": {
+        "user_id": "user_jamie"
+      },
+      "result": {
+        "id": "user_jamie",
+        "name": "Jamie Okafor",
+        "email": "jamie.okafor@gmail.com",
+        "membershipTier": "life",
+        "membershipTierLabel": "Life",
+        "billingCycle": "annual",
+        "membershipPrice": 359,
+        "billingDate": "2026-05-25",
+        "tenure": 27,
+        "status": "active",
+        "deviceModel": "MG",
+        "lastLogin": "2026-04-11",
+        "avgDailyWearHours": 23,
+        "avgWorkoutsLoggedPerWeek": 6,
+        "journalEntriesPerWeek": 7,
+        "journalBehaviorsTracked": [
+          "alcohol",
+          "caffeine",
+          "protein",
+          "creatine",
+          "magnesium",
+          "hydration",
+          "stress",
+          "sauna",
+          "red light therapy",
+          "sleep mask",
+          "meditation",
+          "late meal"
+        ],
+        "streaks": {
+          "dayStreak": 94,
+          "greenRecoveryStreak": 21,
+          "sleepStreak": 45,
+          "strainStreak": 18
+        },
+        "inActiveTeam": true,
+        "primaryGoal": "longevity",
+        "featuresEngaged": [
+          "recovery score",
+          "strain coach",
+          "sleep tracking",
+          "sleep planner",
+          "healthspan",
+          "whoop_age",
+          "stress_monitor",
+          "strength trainer",
+          "behavioral_journal_insights",
+          "advanced_labs",
+          "ecg",
+          "blood_pressure_insights"
+        ],
+        "featuresUnused": [],
+        "avgRecoveryScore": 81,
+        "avgSleepScore": 85,
+        "avgStrainScore": 16,
+        "recoveryTrend": "improving",
+        "sleepTrend": "improving",
+        "strainTrend": "stable",
+        "cancelReason": null,
+        "appliedOffer": null,
+        "previousCancelAttempt": false,
+        "escalated": false
+      }
+    },
+    {
+      "turn": 1,
+      "tool": "get_available_offers",
+      "input": {
+        "user_id": "user_jamie"
+      },
+      "result": [
+        {
+          "id": "offer_loyalty_jamie",
+          "type": "discount",
+          "label": "15% Loyalty Discount — 12 Months",
+          "description": "As a member for over 2 years, we'd like to offer 15% off your next annual renewal — $305/yr instead of $359/yr.",
+          "discountPercent": 15,
+          "durationMonths": 12
+        },
+        {
+          "id": "offer_csm_jamie",
+          "type": "success_manager",
+          "label": "Dedicated Success Manager",
+          "description": "We'll assign you a dedicated Whoop success manager — a single point of contact for any questions, feature guidance, or issues."
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "tool": "apply_offer",
+      "input": {
+        "user_id": "user_jamie",
+        "offer_id": "offer_loyalty_jamie"
+      },
+      "result": {
+        "success": true,
+        "offer": {
+          "id": "offer_loyalty_jamie",
+          "type": "discount",
+          "label": "15% Loyalty Discount — 12 Months",
+          "description": "As a member for over 2 years, we'd like to offer 15% off your next annual renewal — $305/yr instead of $359/yr.",
+          "discountPercent": 15,
+          "durationMonths": 12
+        }
+      }
+    }
+  ],
+  "finalAccount": {
+    "id": "user_jamie",
+    "name": "Jamie Okafor",
+    "email": "jamie.okafor@gmail.com",
+    "membershipTier": "life",
+    "membershipTierLabel": "Life",
+    "billingCycle": "annual",
+    "membershipPrice": 359,
+    "billingDate": "2026-05-25",
+    "tenure": 27,
+    "status": "active",
+    "deviceModel": "MG",
+    "lastLogin": "2026-04-11",
+    "avgDailyWearHours": 23,
+    "avgWorkoutsLoggedPerWeek": 6,
+    "journalEntriesPerWeek": 7,
+    "journalBehaviorsTracked": [
+      "alcohol",
+      "caffeine",
+      "protein",
+      "creatine",
+      "magnesium",
+      "hydration",
+      "stress",
+      "sauna",
+      "red light therapy",
+      "sleep mask",
+      "meditation",
+      "late meal"
+    ],
+    "streaks": {
+      "dayStreak": 94,
+      "greenRecoveryStreak": 21,
+      "sleepStreak": 45,
+      "strainStreak": 18
+    },
+    "inActiveTeam": true,
+    "primaryGoal": "longevity",
+    "featuresEngaged": [
+      "recovery score",
+      "strain coach",
+      "sleep tracking",
+      "sleep planner",
+      "healthspan",
+      "whoop_age",
+      "stress_monitor",
+      "strength trainer",
+      "behavioral_journal_insights",
+      "advanced_labs",
+      "ecg",
+      "blood_pressure_insights"
+    ],
+    "featuresUnused": [],
+    "avgRecoveryScore": 81,
+    "avgSleepScore": 85,
+    "avgStrainScore": 16,
+    "recoveryTrend": "improving",
+    "sleepTrend": "improving",
+    "strainTrend": "stable",
+    "cancelReason": null,
+    "appliedOffer": {
+      "id": "offer_loyalty_jamie",
+      "type": "discount",
+      "label": "15% Loyalty Discount — 12 Months",
+      "description": "As a member for over 2 years, we'd like to offer 15% off your next annual renewal — $305/yr instead of $359/yr.",
+      "discountPercent": 15,
+      "durationMonths": 12
+    },
+    "previousCancelAttempt": false,
+    "escalated": false
+  }
+}

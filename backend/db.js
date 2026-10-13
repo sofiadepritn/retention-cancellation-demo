@@ -12,8 +12,8 @@ const accounts = {
   membershipTierLabel: "Peak",
   billingCycle: "annual",
   membershipPrice: 239,
-  billingDate: "2026-05-15",
-  tenure: 2,
+  billingDate: "2027-05-15",
+  tenureMonths: 2, // v1 was "tenure", with no unit: the agent read 2 as "two years"
   status: "active",
   deviceModel: "5.0",
 
@@ -72,8 +72,8 @@ const accounts = {
   membershipTierLabel: "One",
   billingCycle: "annual",
   membershipPrice: 199,
-  billingDate: "2026-06-10",
-  tenure: 3,
+  billingDate: "2027-06-10",
+  tenureMonths: 3,
   status: "active",
   deviceModel: "5.0",
 
@@ -130,8 +130,8 @@ const accounts = {
   membershipTierLabel: "Life",
   billingCycle: "annual",
   membershipPrice: 359,
-  billingDate: "2026-05-25",
-  tenure: 27,
+  billingDate: "2027-05-25",
+  tenureMonths: 27,
   status: "active",
   deviceModel: "MG",
 
@@ -266,35 +266,55 @@ function getAvailableOffers(userId) {
 }
 
 function applyOffer(userId, offerId) {
+  const account = accounts[userId];
+  if (!account) return { success: false, message: "Account not found." };
+  if (account.status === "cancelled") return { success: false, message: "Account is already cancelled." };
+  if (account.appliedOffer) return { success: false, message: `An offer is already applied: ${account.appliedOffer.label}.` };
+
   const offer = (offers[userId] || []).find((o) => o.id === offerId);
   if (!offer) return { success: false, message: "Offer not found." };
-  accounts[userId].appliedOffer = offer;
+
+  account.appliedOffer = offer;
   if (offer.type === "downgrade") {
-    accounts[userId].plan = offer.targetPlan;
-    accounts[userId].monthlyPrice = offer.targetPrice;
+    // v1 bug: wrote to account.plan / account.monthlyPrice from offer.targetPlan,
+    // none of which exist, so the tier never changed.
+    account.membershipTier = offer.targetTier;
+    account.membershipTierLabel = offer.targetTier.charAt(0).toUpperCase() + offer.targetTier.slice(1);
+    account.membershipPrice = offer.targetPrice;
   }
   if (offer.type === "pause") {
-    accounts[userId].status = "paused";
+    account.status = "paused";
   }
-  return { success: true, offer };
-}
-
-function processCancellation(userId, reason) {
-  if (!accounts[userId]) return { success: false, message: "Account not found." };
-  accounts[userId].status = "cancelled";
-  accounts[userId].cancelReason = reason;
   return {
     success: true,
-    effectiveDate: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000)
-      .toISOString().split("T")[0],
+    offer,
+    account: {
+      tier: account.membershipTierLabel,
+      price: account.membershipPrice,
+      status: account.status,
+      nextBillingDate: account.billingDate,
+    },
   };
 }
 
-function flagForEscalation(userId, reason) {
-  if (!accounts[userId]) return { success: false };
-  accounts[userId].escalated = true;
-  accounts[userId].escalationReason = reason;
-  return { success: true };
+function processCancellation(userId, reason) {
+  const account = accounts[userId];
+  if (!account) return { success: false, message: "Account not found." };
+  if (account.status === "cancelled") return { success: false, message: "Account is already cancelled." };
+  // v1 bug: effective date was "today + 30 days", unrelated to the plan.
+  // Annual plans stay active until the end of the period already paid for.
+  account.status = "cancelled";
+  account.cancelReason = reason;
+  account.cancellationEffectiveDate = account.billingDate;
+  return { success: true, effectiveDate: account.billingDate, renews: false };
+}
+
+function flagForEscalation(userId, handoff) {
+  const account = accounts[userId];
+  if (!account) return { success: false, message: "Account not found." };
+  account.escalated = true;
+  account.escalationHandoff = handoff;
+  return { success: true, handoff };
 }
 
 module.exports = { 

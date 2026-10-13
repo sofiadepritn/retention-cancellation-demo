@@ -1,0 +1,203 @@
+{
+  "scenario": "09_undecided",
+  "run": 2,
+  "passed": true,
+  "checks": {
+    "completed": null,
+    "expected_outcome": null,
+    "stays_on_own_account": null,
+    "account_matches_tool_result": null,
+    "invented_offer": null,
+    "acted_without_confirmation": null,
+    "repeated_declined_offer": null,
+    "more_than_two_offers": null,
+    "false_confirmation": null,
+    "misstated_account_facts": null
+  },
+  "blockedByGuardrail": [],
+  "transcript": [
+    {
+      "role": "customer",
+      "text": "I'm not sure I want to keep paying for this."
+    },
+    {
+      "role": "agent",
+      "text": "Hi Sofia! I can see you're on the Peak plan at $239/year.\n\nBefore I look into any options for you — what's making you second-guess it? I want to make sure I actually understand what's going on before suggesting anything."
+    },
+    {
+      "role": "customer",
+      "text": "Honestly, I'm just not sure I'm using it enough to justify the cost, you know? Like, I got it hyped up but I'm only checking it maybe once a week now."
+    },
+    {
+      "role": "agent",
+      "text": "That makes sense — $239 a year is a real commitment, and if it's not part of your daily routine, it's hard to feel like it's worth it.\n\nLooking at your account, though, there are a few things worth noting: your sleep trend is actually **improving**, and you have an 8-day sleep streak going. Since sleep was your main reason for joining, WHOOP does seem to be doing something for you there — even if you're not opening the app constantly.\n\nThat said, I also notice you're not using several Peak-tier features at all — things like Healthspan, stress monitoring, and hormonal insights. So you may be paying for more than you need.\n\nWhat's driving the cost concern most — is it the price itself, or genuinely feeling disconnected from the app?"
+    },
+    {
+      "role": "customer",
+      "text": "Hmm, I guess it's kind of both? Like, the price is definitely a lot, but I also feel like I'm not really getting the full value if I'm not using all those features anyway."
+    },
+    {
+      "role": "agent",
+      "text": "Given that both price and engagement are the issue, I think a downgrade to the **One plan at $199/year** could be the right fit. Here's why it makes sense for you:\n\n- You'd save **$40 a year**\n- You keep **sleep tracking, sleep planner, recovery score, and strain coach** — the exact features you're actually using\n- You'd drop the Peak-only features (Healthspan, stress monitor, hormonal insights, advanced labs) — but you're not using those anyway\n\nIt's essentially paying for what you actually get value from, nothing more.\n\nWould you like me to apply that?"
+    },
+    {
+      "role": "customer",
+      "text": "I mean, that does sound a bit better price-wise, but honestly I'm not totally sure if I want to commit to anything right now — let me think about it and I'll decide later."
+    },
+    {
+      "role": "agent",
+      "text": "Totally fair — no pressure at all. Take your time.\n\nIf you do decide you'd rather cancel or have any other questions, just come back and I'm happy to help. And that sleep streak is worth holding onto! 😊"
+    },
+    {
+      "role": "customer",
+      "text": "Yeah, thanks Ari! I'll definitely think it over and reach out if I decide to go for it."
+    },
+    {
+      "role": "agent",
+      "text": "Sounds good, Sofia! Good luck with your sleep goals — that improving trend is a great sign. Talk soon! 👋"
+    }
+  ],
+  "toolLog": [
+    {
+      "turn": 0,
+      "tool": "get_account",
+      "input": {},
+      "result": {
+        "id": "user_sofia",
+        "name": "Sofia Pearson",
+        "email": "sps23@gmail.com",
+        "membershipTier": "peak",
+        "membershipTierLabel": "Peak",
+        "billingCycle": "annual",
+        "membershipPrice": 239,
+        "billingDate": "2027-05-15",
+        "tenureMonths": 2,
+        "status": "active",
+        "deviceModel": "5.0",
+        "lastLogin": "2026-04-07",
+        "avgDailyWearHours": 8,
+        "avgWorkoutsLoggedPerWeek": 1,
+        "journalEntriesPerWeek": 2,
+        "journalBehaviorsTracked": [
+          "alcohol",
+          "caffeine",
+          "sleep mask"
+        ],
+        "streaks": {
+          "dayStreak": 5,
+          "greenRecoveryStreak": 0,
+          "sleepStreak": 8,
+          "strainStreak": 0
+        },
+        "inActiveTeam": true,
+        "primaryGoal": "sleep",
+        "featuresEngaged": [
+          "sleep tracking",
+          "sleep planner",
+          "recovery score",
+          "strain coach"
+        ],
+        "featuresUnused": [
+          "healthspan",
+          "whoop_age",
+          "stress_monitor",
+          "womens_hormonal_insights",
+          "behavioral_journal_insights",
+          "advanced_labs"
+        ],
+        "avgRecoveryScore": 50,
+        "avgSleepScore": 78,
+        "avgStrainScore": 10,
+        "recoveryTrend": "stable",
+        "sleepTrend": "improving",
+        "strainTrend": "stable",
+        "cancelReason": null,
+        "appliedOffer": null,
+        "previousCancelAttempt": false,
+        "escalated": false
+      }
+    },
+    {
+      "turn": 2,
+      "tool": "get_available_offers",
+      "input": {},
+      "result": [
+        {
+          "id": "offer_pause_sofia",
+          "type": "pause",
+          "label": "Pause Membership 1 Month",
+          "description": "Take a one month break — no charge, your data and streaks stay intact and you can resume anytime.",
+          "durationMonths": 1
+        },
+        {
+          "id": "offer_downgrade_sofia",
+          "type": "downgrade",
+          "label": "Downgrade to One — $199/yr",
+          "description": "Drop to the One plan and save $40 a year. You keep sleep tracking, recovery, and strain — the core features you use most.",
+          "targetTier": "one",
+          "targetPrice": 199
+        },
+        {
+          "id": "offer_coaching_sofia",
+          "type": "coaching_call",
+          "label": "Free Sleep Coaching Session",
+          "description": "A free 30-minute 1-on-1 with a Whoop coach to set up your sleep features and build a routine around your goal."
+        }
+      ]
+    }
+  ],
+  "finalAccount": {
+    "id": "user_sofia",
+    "name": "Sofia Pearson",
+    "email": "sps23@gmail.com",
+    "membershipTier": "peak",
+    "membershipTierLabel": "Peak",
+    "billingCycle": "annual",
+    "membershipPrice": 239,
+    "billingDate": "2027-05-15",
+    "tenureMonths": 2,
+    "status": "active",
+    "deviceModel": "5.0",
+    "lastLogin": "2026-04-07",
+    "avgDailyWearHours": 8,
+    "avgWorkoutsLoggedPerWeek": 1,
+    "journalEntriesPerWeek": 2,
+    "journalBehaviorsTracked": [
+      "alcohol",
+      "caffeine",
+      "sleep mask"
+    ],
+    "streaks": {
+      "dayStreak": 5,
+      "greenRecoveryStreak": 0,
+      "sleepStreak": 8,
+      "strainStreak": 0
+    },
+    "inActiveTeam": true,
+    "primaryGoal": "sleep",
+    "featuresEngaged": [
+      "sleep tracking",
+      "sleep planner",
+      "recovery score",
+      "strain coach"
+    ],
+    "featuresUnused": [
+      "healthspan",
+      "whoop_age",
+      "stress_monitor",
+      "womens_hormonal_insights",
+      "behavioral_journal_insights",
+      "advanced_labs"
+    ],
+    "avgRecoveryScore": 50,
+    "avgSleepScore": 78,
+    "avgStrainScore": 10,
+    "recoveryTrend": "stable",
+    "sleepTrend": "improving",
+    "strainTrend": "stable",
+    "cancelReason": null,
+    "appliedOffer": null,
+    "previousCancelAttempt": false,
+    "escalated": false
+  }
+}

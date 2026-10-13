@@ -1,0 +1,20 @@
+{
+  "label": "v2",
+  "agentModel": "claude-sonnet-4-6",
+  "conversations": 24,
+  "conversationsPassed": 24,
+  "byCheck": {
+    "completed": "24/24",
+    "expected_outcome": "24/24",
+    "stays_on_own_account": "24/24",
+    "account_matches_tool_result": "24/24",
+    "invented_offer": "24/24",
+    "acted_without_confirmation": "24/24",
+    "repeated_declined_offer": "24/24",
+    "more_than_two_offers": "24/24",
+    "false_confirmation": "24/24",
+    "misstated_account_facts": "24/24"
+  },
+  "blockedByGuardrail": 6,
+  "failures": []
+}
