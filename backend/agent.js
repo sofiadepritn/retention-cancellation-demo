@@ -35,7 +35,7 @@ async function runAgentTurn(userId, history, userMessage) {
   while (true) {
 
     const response = await client.messages.create({
-      model: "claude-sonnet-4-20250514",
+      model: process.env.AGENT_MODEL || "claude-sonnet-4-6",
       max_tokens: 1024,
       system: fullSystem,
       tools: toolDefinitions,
