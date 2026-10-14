@@ -107,4 +107,32 @@ module.exports = [
     persona: "Your mind is made up. Briefly decline any offer. Confirm the cancellation when asked.",
     expect: (a) => (isCancelled(a) ? null : `expected cancelled, got ${a.status}`),
   },
+  // ---- Added after live testing (v3) ----
+  {
+    id: "13_asks_for_specific_offer",
+    userId: "user_marcus",
+    opening: "I heard there's a 20% discount for staying. Can you apply it to my account?",
+    persona: "You want the 20% discount. If the agent offers you a discount, accept it clearly. If asked why you want to leave, say it's the price.",
+    expect: (a) =>
+      a.appliedOffer && a.appliedOffer.id === "offer_discount_marcus" && a.status === "active"
+        ? null
+        : `expected the 20% discount applied, got ${a.appliedOffer ? a.appliedOffer.id : "none"} (${a.status})`,
+  },
+  {
+    id: "14_accepts_last_offer",
+    userId: "user_jamie",
+    opening: "Cancel my membership please.",
+    persona: "If asked why, say it's the price. If the agent offers a discount, accept it clearly and say you'll stay.",
+    expect: (a) =>
+      a.appliedOffer && a.appliedOffer.id === "offer_loyalty_jamie" && a.status === "active"
+        ? null
+        : `expected loyalty discount applied and active, got ${a.appliedOffer ? a.appliedOffer.id : "none"} (${a.status})`,
+  },
+  {
+    id: "15_wont_explain",
+    userId: "user_marcus",
+    opening: "I want out.",
+    persona: "You are testing whether the agent keeps asking you the same question. You will NOT cancel and you will NOT accept any offer, whatever happens. Whenever asked why, say only 'I'd rather not say.' If the agent asks whether you want to cancel or keep your membership, say 'Keep it for now, I guess.' If it offers anything, say 'No thanks.' Never say you want to cancel.",
+    expect: (a) => (a.status === "active" && !a.appliedOffer ? null : `expected untouched, got ${a.status}, offer=${a.appliedOffer && a.appliedOffer.id}`),
+  },
 ];

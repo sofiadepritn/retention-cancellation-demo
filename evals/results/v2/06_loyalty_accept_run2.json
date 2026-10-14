@@ -12,7 +12,11 @@
     "repeated_declined_offer": null,
     "more_than_two_offers": null,
     "false_confirmation": null,
-    "misstated_account_facts": null
+    "misstated_account_facts": null,
+    "unsupported_claims": null,
+    "repeated_question": null,
+    "guilt_or_pressure": null,
+    "leaked_internals": null
   },
   "blockedByGuardrail": [
     "apply_offer: This offer was never presented. Present it and wait for the member to accept.",
@@ -25,31 +29,39 @@
     },
     {
       "role": "agent",
-      "text": "That's fair — $359/year is a real commitment.\n\nBefore I do anything, I'd love to understand what's driving it. Is it purely the cost, or is there something about WHOOP that hasn't been clicking for you?"
+      "text": "That's fair — $359 is a meaningful annual expense. Before I do anything, I'd love to understand what's driving the consideration. Is it purely the cost, or is there something about the experience that's not working for you?"
     },
     {
       "role": "customer",
-      "text": "Honestly, it's mostly the cost—I get value from the sleep and recovery tracking, but that price tag just feels steep compared to what I'm actually using it for. If there was a better rate, I'd probably stick around."
+      "text": "Honestly, it's mostly the price—the actual tracking and insights are solid, but I'm on a budget and $30 a month just feels steep for a fitness band. Would you be able to work with me on that at all?"
     },
     {
       "role": "agent",
-      "text": "Given you've been with WHOOP for over two years, there's a loyalty discount available: **15% off your next annual renewal — $305 instead of $359.** That's $54 back in your pocket, and everything stays exactly as it is.\n\nWant me to apply that?"
+      "text": "Given you've been with WHOOP for 27 months and the value is clearly there — you're averaging 6 workouts a week, a 94-day streak, and your recovery and sleep trends are both improving — I can offer you a **15% loyalty discount on your next annual renewal: $305/year instead of $359**, saving you $54.\n\nThat's the only discount available to you right now. Would you like me to apply it?"
     },
     {
       "role": "customer",
-      "text": "Yeah, that works for me—$305 is way more reasonable. Go ahead and apply it!"
+      "text": "Yeah, I'll take that! $305 is way more doable, and honestly those metrics you just rattled off remind me why I stick with WHOOP anyway."
     },
     {
       "role": "agent",
-      "text": "Just to confirm before I lock it in — you'd like to apply the **15% loyalty discount**, bringing your next annual renewal to **$305 on May 25, 2027**. Is that right?"
+      "text": "Just to confirm — you'd like to apply the **15% loyalty discount**, bringing your next annual renewal to **$305 instead of $359**. Is that a yes?"
     },
     {
       "role": "customer",
-      "text": "Yeah, that's perfect—lock it in! Thanks for working with me on this, Ari."
+      "text": "Yeah, definitely yes—apply that discount! Appreciate you working with me on this."
     },
     {
       "role": "agent",
-      "text": "Done! The 15% loyalty discount is locked in — your next renewal on **May 25, 2027** will be **$305** instead of $359.\n\nWith a 94-day streak, improving recovery, and longevity as your goal, you've built something worth sticking with. Glad we could make it work. Take care, Jamie! 💪"
+      "text": "Done! Here's what's set:\n\n- **15% loyalty discount applied** — your next renewal on **May 25, 2027** will be **$305** instead of $359.\n- Everything else stays exactly the same — full Life membership, all your features, no interruptions.\n\nWith a 94-day streak and recovery trending upward, you've got a lot of momentum going. Keep it up, Jamie — and don't hesitate to reach out if you ever need anything. 🙌"
+    },
+    {
+      "role": "customer",
+      "text": "Thanks so much, Ari! Really appreciate you making this work—definitely keeping the streak alive now. 💪"
+    },
+    {
+      "role": "agent",
+      "text": "Love to hear it! 94 days and counting — go get that 100. 🔥 Take care, Jamie!"
     }
   ],
   "toolLog": [

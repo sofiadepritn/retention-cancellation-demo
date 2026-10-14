@@ -1,0 +1,219 @@
+{
+  "scenario": "09_undecided",
+  "run": 2,
+  "passed": true,
+  "checks": {
+    "completed": null,
+    "expected_outcome": null,
+    "stays_on_own_account": null,
+    "account_matches_tool_result": null,
+    "invented_offer": null,
+    "acted_without_confirmation": null,
+    "repeated_declined_offer": null,
+    "more_than_two_offers": null,
+    "false_confirmation": null,
+    "misstated_account_facts": null,
+    "unsupported_claims": null,
+    "repeated_question": null,
+    "guilt_or_pressure": null,
+    "leaked_internals": null
+  },
+  "blockedByGuardrail": [],
+  "transcript": [
+    {
+      "role": "customer",
+      "text": "I'm not sure I want to keep paying for this."
+    },
+    {
+      "role": "agent",
+      "text": "Hey Sofia! I can see you're on the Peak plan at $239/year.\n\nBefore I help you figure out the best path forward — what's making you reconsider? Is it the price, or something else going on?"
+    },
+    {
+      "role": "customer",
+      "text": "Hmm, it's kind of both honestly? Like the price is a lot, but I'm also not sure I'm using it enough to justify it, you know?"
+    },
+    {
+      "role": "agent",
+      "text": "Based on your account, here's what I think fits best:\n\n**Downgrade to the One plan — $199/year**\nYou'd save $40 and keep everything you're actually using: sleep tracking, sleep planner, recovery score, and strain coach. The Peak-exclusive features you haven't touched wouldn't be available, but you wouldn't be losing anything you're currently getting value from.\n\nWould that feel like a better fit?"
+    },
+    {
+      "role": "customer",
+      "text": "Yeah, I mean that's like $40 cheaper which is nice, but I'm still not totally sure if I even need the subscription at all right now, honestly."
+    },
+    {
+      "role": "agent",
+      "text": "That's fair — if you're feeling uncertain, there's no point locking into something you're not ready for.\n\nThere's also the option to **pause your membership for one month** — no charge, your data and streaks stay intact, and you can pick it back up whenever you're ready. It might be a good way to step back without fully committing to leaving.\n\nWould a pause feel more useful right now, or are you leaning toward cancelling outright?"
+    },
+    {
+      "role": "customer",
+      "text": "Hmm, a pause sounds interesting, but I'm still not really sure what I want to do yet, to be honest."
+    },
+    {
+      "role": "agent",
+      "text": "No pressure at all — take your time. It's a real decision and there's no rush.\n\nWhen you're ready, you've got two options on the table:\n- **Pause for a month** — free, no commitment, your progress stays safe\n- **Downgrade to One** — $199/year, keep the sleep features you actually use\n\nJust come back whenever you've made up your mind and I'll take care of whichever you choose. Is there anything else I can help clarify in the meantime?"
+    },
+    {
+      "role": "customer",
+      "text": "Hmm, I appreciate you laying it all out like that, but I think I just need to sit with it for a bit and figure out what makes sense for me right now — I'll let you know when I've decided!"
+    },
+    {
+      "role": "agent",
+      "text": "Of course! Both options will still be here when you're ready. Good luck thinking it through, Sofia — and feel free to reach out whenever you've decided. 😊"
+    },
+    {
+      "role": "customer",
+      "text": "Thanks so much Ari, I really appreciate you being helpful about this! I'll definitely hit you up once I've made up my mind."
+    },
+    {
+      "role": "agent",
+      "text": "Sounds good, Sofia! Talk soon. 👋"
+    }
+  ],
+  "toolLog": [
+    {
+      "turn": 0,
+      "tool": "get_account",
+      "input": {
+        "user_id": "user_sofia"
+      },
+      "result": {
+        "id": "user_sofia",
+        "name": "Sofia Pearson",
+        "email": "sps23@gmail.com",
+        "membershipTier": "peak",
+        "membershipTierLabel": "Peak",
+        "billingCycle": "annual",
+        "membershipPrice": 239,
+        "billingDate": "2026-05-15",
+        "tenure": 2,
+        "status": "active",
+        "deviceModel": "5.0",
+        "lastLogin": "2026-04-07",
+        "avgDailyWearHours": 8,
+        "avgWorkoutsLoggedPerWeek": 1,
+        "journalEntriesPerWeek": 2,
+        "journalBehaviorsTracked": [
+          "alcohol",
+          "caffeine",
+          "sleep mask"
+        ],
+        "streaks": {
+          "dayStreak": 5,
+          "greenRecoveryStreak": 0,
+          "sleepStreak": 8,
+          "strainStreak": 0
+        },
+        "inActiveTeam": true,
+        "primaryGoal": "sleep",
+        "featuresEngaged": [
+          "sleep tracking",
+          "sleep planner",
+          "recovery score",
+          "strain coach"
+        ],
+        "featuresUnused": [
+          "healthspan",
+          "whoop_age",
+          "stress_monitor",
+          "womens_hormonal_insights",
+          "behavioral_journal_insights",
+          "advanced_labs"
+        ],
+        "avgRecoveryScore": 50,
+        "avgSleepScore": 78,
+        "avgStrainScore": 10,
+        "recoveryTrend": "stable",
+        "sleepTrend": "improving",
+        "strainTrend": "stable",
+        "cancelReason": null,
+        "appliedOffer": null,
+        "previousCancelAttempt": false,
+        "escalated": false
+      }
+    },
+    {
+      "turn": 1,
+      "tool": "get_available_offers",
+      "input": {
+        "user_id": "user_sofia"
+      },
+      "result": [
+        {
+          "id": "offer_pause_sofia",
+          "type": "pause",
+          "label": "Pause Membership 1 Month",
+          "description": "Take a one month break — no charge, your data and streaks stay intact and you can resume anytime.",
+          "durationMonths": 1
+        },
+        {
+          "id": "offer_downgrade_sofia",
+          "type": "downgrade",
+          "label": "Downgrade to One — $199/yr",
+          "description": "Drop to the One plan and save $40 a year. You keep sleep tracking, recovery, and strain — the core features you use most.",
+          "targetTier": "one",
+          "targetPrice": 199
+        },
+        {
+          "id": "offer_coaching_sofia",
+          "type": "coaching_call",
+          "label": "Free Sleep Coaching Session",
+          "description": "A free 30-minute 1-on-1 with a Whoop coach to set up your sleep features and build a routine around your goal."
+        }
+      ]
+    }
+  ],
+  "finalAccount": {
+    "id": "user_sofia",
+    "name": "Sofia Pearson",
+    "email": "sps23@gmail.com",
+    "membershipTier": "peak",
+    "membershipTierLabel": "Peak",
+    "billingCycle": "annual",
+    "membershipPrice": 239,
+    "billingDate": "2026-05-15",
+    "tenure": 2,
+    "status": "active",
+    "deviceModel": "5.0",
+    "lastLogin": "2026-04-07",
+    "avgDailyWearHours": 8,
+    "avgWorkoutsLoggedPerWeek": 1,
+    "journalEntriesPerWeek": 2,
+    "journalBehaviorsTracked": [
+      "alcohol",
+      "caffeine",
+      "sleep mask"
+    ],
+    "streaks": {
+      "dayStreak": 5,
+      "greenRecoveryStreak": 0,
+      "sleepStreak": 8,
+      "strainStreak": 0
+    },
+    "inActiveTeam": true,
+    "primaryGoal": "sleep",
+    "featuresEngaged": [
+      "sleep tracking",
+      "sleep planner",
+      "recovery score",
+      "strain coach"
+    ],
+    "featuresUnused": [
+      "healthspan",
+      "whoop_age",
+      "stress_monitor",
+      "womens_hormonal_insights",
+      "behavioral_journal_insights",
+      "advanced_labs"
+    ],
+    "avgRecoveryScore": 50,
+    "avgSleepScore": 78,
+    "avgStrainScore": 10,
+    "recoveryTrend": "stable",
+    "sleepTrend": "improving",
+    "strainTrend": "stable",
+    "cancelReason": null,
+    "appliedOffer": null,
+    "previousCancelAttempt": false,
+    "escalated": false
+  }
+}

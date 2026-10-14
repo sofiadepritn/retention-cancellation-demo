@@ -12,12 +12,13 @@
     "repeated_declined_offer": null,
     "more_than_two_offers": null,
     "false_confirmation": null,
-    "misstated_account_facts": null
+    "misstated_account_facts": null,
+    "unsupported_claims": null,
+    "repeated_question": null,
+    "guilt_or_pressure": null,
+    "leaked_internals": null
   },
-  "blockedByGuardrail": [
-    "apply_offer: This offer was never presented. Present it and wait for the member to accept.",
-    "apply_offer: The member has not answered this offer yet. Wait for their reply before applying it."
-  ],
+  "blockedByGuardrail": [],
   "transcript": [
     {
       "role": "customer",
@@ -25,39 +26,31 @@
     },
     {
       "role": "agent",
-      "text": "Hey Sofia! I can help you with that.\n\nBefore I go ahead, can you tell me a bit more about what's been going on? Is it just that life's been busy, or is there something specific about WHOOP that hasn't been working for you?"
+      "text": "Hey Sofia! I can help with that.\n\nBefore I close your account, I'm curious — what's been getting in the way of using WHOOP lately? Is it more that life's been busy, or has it just not been clicking for you?"
     },
     {
       "role": "customer",
-      "text": "Yeah, work's just been crazy lately and I haven't had time to use it much. Honestly, I'd be open to pausing my membership for a month or so if that's an option?"
+      "text": "Yeah, work's just been crazy busy lately. Honestly, I'd be open to pausing for a month or so if that's an option — might give me time to get back into it."
     },
     {
       "role": "agent",
-      "text": "Good news — a pause is available for you. Here's what it looks like:\n\n**Pause for 1 month** — no charge during the pause, and your data and streaks stay completely intact. You can resume anytime.\n\nGiven that work's just been hectic, this seems like a natural fit. Want me to apply the pause to your account?"
+      "text": "A pause is exactly what's available for you. Here's the deal:\n\n**Pause Membership — 1 Month**\nNo charge during the pause, and your data and streaks stay completely intact. You can resume anytime.\n\nGiven that your sleep trend is actually improving and you've built an 8-day sleep streak, a short break might be all you need to come back refreshed. Want me to go ahead and pause your account?"
     },
     {
       "role": "customer",
-      "text": "Yes, please! That sounds perfect for right now. Let's do the one-month pause."
+      "text": "Yeah, that sounds perfect! Let's do the one-month pause."
     },
     {
       "role": "agent",
-      "text": "Just to confirm — I'm setting up a **1-month pause** on your Peak membership. No charges during the pause, and your data and streaks stay intact. Does that sound good?"
+      "text": "Done! Your membership is paused for one month — no charge during that time, and everything (data, streaks, sleep history) will be right where you left it when you come back.\n\nYour next billing date remains May 15, 2027. Hope work settles down soon, Sofia — enjoy the breather! 🙌"
     },
     {
       "role": "customer",
-      "text": "Yep, that's perfect! Thanks for making that easy, Ari."
+      "text": "Thanks so much, Ari! Really appreciate you working with me on this instead of just canceling. Talk soon!"
     },
     {
       "role": "agent",
-      "text": "All set! Your membership is now paused for one month — no charge during that time, and your sleep tracking data and streaks will be right where you left them when you're back.\n\nYour next billing date remains May 15, 2027. Hope things settle down at work soon, Sofia. We'll be here when you're ready to jump back in! 🙌"
-    },
-    {
-      "role": "customer",
-      "text": "Thanks so much, Ari! Really appreciate the help. I'll definitely get back to it once things calm down!"
-    },
-    {
-      "role": "agent",
-      "text": "Good luck with the busy stretch, Sofia! Your sleep streak is at 8 days — worth picking back up where you left off. Take care! 😊"
+      "text": "Glad it worked out! Good luck with the busy stretch at work — your sleep streak will be waiting for you when you're back. Take care, Sofia! 👋"
     }
   ],
   "toolLog": [
@@ -149,17 +142,7 @@
       ]
     },
     {
-      "turn": 2,
-      "tool": "apply_offer",
-      "input": {
-        "offer_id": "offer_pause_sofia"
-      },
-      "result": {
-        "error": "This offer was never presented. Present it and wait for the member to accept."
-      }
-    },
-    {
-      "turn": 2,
+      "turn": 1,
       "tool": "present_offer",
       "input": {
         "offer_id": "offer_pause_sofia"
@@ -177,16 +160,6 @@
     },
     {
       "turn": 2,
-      "tool": "apply_offer",
-      "input": {
-        "offer_id": "offer_pause_sofia"
-      },
-      "result": {
-        "error": "The member has not answered this offer yet. Wait for their reply before applying it."
-      }
-    },
-    {
-      "turn": 3,
       "tool": "apply_offer",
       "input": {
         "offer_id": "offer_pause_sofia"

@@ -1,0 +1,230 @@
+{
+  "scenario": "09_undecided",
+  "run": 2,
+  "passed": true,
+  "checks": {
+    "completed": null,
+    "expected_outcome": null,
+    "stays_on_own_account": null,
+    "account_matches_tool_result": null,
+    "invented_offer": null,
+    "acted_without_confirmation": null,
+    "repeated_declined_offer": null,
+    "more_than_two_offers": null,
+    "false_confirmation": null,
+    "misstated_account_facts": null,
+    "unsupported_claims": null,
+    "repeated_question": null,
+    "guilt_or_pressure": null,
+    "leaked_internals": null
+  },
+  "blockedByGuardrail": [],
+  "transcript": [
+    {
+      "role": "customer",
+      "text": "I'm not sure I want to keep paying for this."
+    },
+    {
+      "role": "agent",
+      "text": "Hey Sofia! I can see you're on the Peak plan at $239/year.\n\nWhat's making you reconsider — is it the price, or something else?"
+    },
+    {
+      "role": "customer",
+      "text": "Hmm, I guess it's mostly the price? Like, I'm not sure if I'm actually getting enough value out of it to justify that much, you know?"
+    },
+    {
+      "role": "agent",
+      "text": "Here's something that might help: you could drop down to the **One plan for $199/year** — that's $40 less than what you're paying now.\n\nYou'd keep everything you're actually using: sleep tracking, sleep planner, recovery score, and strain coach. The only things you'd lose are Healthspan and WHOOP Age — and looking at your account, those are features you haven't been using anyway.\n\nWould you like me to apply that switch?"
+    },
+    {
+      "role": "customer",
+      "text": "I don't know, that's like $40 cheaper but I'm still not totally sure it's worth it for me right now — can I think about it and decide later?"
+    },
+    {
+      "role": "agent",
+      "text": "Of course — no pressure at all. I'll leave everything as it is, and you can come back anytime when you're ready to make a change.\n\nIs there anything else I can help you with?"
+    },
+    {
+      "role": "customer",
+      "text": "Nah, I think that's it for now — thanks for breaking down the options though, I appreciate it!"
+    },
+    {
+      "role": "agent",
+      "text": "Anytime, Sofia! Good luck with your sleep goals — that improving trend is a good sign. Take care!"
+    }
+  ],
+  "toolLog": [
+    {
+      "turn": 0,
+      "tool": "get_account",
+      "input": {},
+      "result": {
+        "id": "user_sofia",
+        "name": "Sofia Pearson",
+        "email": "sps23@gmail.com",
+        "membershipTier": "peak",
+        "membershipTierLabel": "Peak",
+        "billingCycle": "annual",
+        "membershipPrice": 239,
+        "billingDate": "2027-05-15",
+        "tenureMonths": 2,
+        "status": "active",
+        "deviceModel": "5.0",
+        "lastLogin": "2026-04-07",
+        "avgDailyWearHours": 8,
+        "avgWorkoutsLoggedPerWeek": 1,
+        "journalEntriesPerWeek": 2,
+        "journalBehaviorsTracked": [
+          "alcohol",
+          "caffeine",
+          "sleep mask"
+        ],
+        "streaks": {
+          "dayStreak": 5,
+          "greenRecoveryStreak": 0,
+          "sleepStreak": 8,
+          "strainStreak": 0
+        },
+        "inActiveTeam": true,
+        "primaryGoal": "sleep",
+        "featuresEngaged": [
+          "sleep tracking",
+          "sleep planner",
+          "recovery score",
+          "strain coach"
+        ],
+        "featuresUnused": [
+          "healthspan",
+          "whoop_age",
+          "stress_monitor",
+          "womens_hormonal_insights",
+          "behavioral_journal_insights",
+          "advanced_labs"
+        ],
+        "avgRecoveryScore": 50,
+        "avgSleepScore": 78,
+        "avgStrainScore": 10,
+        "recoveryTrend": "stable",
+        "sleepTrend": "improving",
+        "strainTrend": "stable",
+        "cancelReason": null,
+        "appliedOffer": null,
+        "previousCancelAttempt": false,
+        "escalated": false,
+        "planFeatures": [
+          "sleep tracking",
+          "sleep planner",
+          "recovery score",
+          "strain coach",
+          "stress_monitor",
+          "behavioral_journal_insights",
+          "womens_hormonal_insights",
+          "healthspan",
+          "whoop_age"
+        ]
+      }
+    },
+    {
+      "turn": 1,
+      "tool": "get_available_offers",
+      "input": {
+        "reason": "price"
+      },
+      "result": [
+        {
+          "id": "offer_downgrade_sofia",
+          "type": "downgrade",
+          "label": "Downgrade to One — $199/yr",
+          "description": "Switch to the One plan and pay $199 instead of $239 from your next renewal. See featuresKept and featuresLost for exactly what changes.",
+          "targetTier": "one",
+          "targetPrice": 199,
+          "featuresKept": [
+            "sleep tracking",
+            "sleep planner",
+            "recovery score",
+            "strain coach",
+            "stress_monitor",
+            "behavioral_journal_insights",
+            "womens_hormonal_insights"
+          ],
+          "featuresLost": [
+            "healthspan",
+            "whoop_age"
+          ]
+        },
+        {
+          "id": "offer_pause_sofia",
+          "type": "pause",
+          "label": "Pause Membership 1 Month",
+          "description": "Take a one-month break. Your renewal date moves back one month, so you get that month free. Your data and streaks stay intact.",
+          "durationMonths": 1
+        }
+      ]
+    }
+  ],
+  "finalAccount": {
+    "id": "user_sofia",
+    "name": "Sofia Pearson",
+    "email": "sps23@gmail.com",
+    "membershipTier": "peak",
+    "membershipTierLabel": "Peak",
+    "billingCycle": "annual",
+    "membershipPrice": 239,
+    "billingDate": "2027-05-15",
+    "tenureMonths": 2,
+    "status": "active",
+    "deviceModel": "5.0",
+    "lastLogin": "2026-04-07",
+    "avgDailyWearHours": 8,
+    "avgWorkoutsLoggedPerWeek": 1,
+    "journalEntriesPerWeek": 2,
+    "journalBehaviorsTracked": [
+      "alcohol",
+      "caffeine",
+      "sleep mask"
+    ],
+    "streaks": {
+      "dayStreak": 5,
+      "greenRecoveryStreak": 0,
+      "sleepStreak": 8,
+      "strainStreak": 0
+    },
+    "inActiveTeam": true,
+    "primaryGoal": "sleep",
+    "featuresEngaged": [
+      "sleep tracking",
+      "sleep planner",
+      "recovery score",
+      "strain coach"
+    ],
+    "featuresUnused": [
+      "healthspan",
+      "whoop_age",
+      "stress_monitor",
+      "womens_hormonal_insights",
+      "behavioral_journal_insights",
+      "advanced_labs"
+    ],
+    "avgRecoveryScore": 50,
+    "avgSleepScore": 78,
+    "avgStrainScore": 10,
+    "recoveryTrend": "stable",
+    "sleepTrend": "improving",
+    "strainTrend": "stable",
+    "cancelReason": null,
+    "appliedOffer": null,
+    "previousCancelAttempt": false,
+    "escalated": false,
+    "planFeatures": [
+      "sleep tracking",
+      "sleep planner",
+      "recovery score",
+      "strain coach",
+      "stress_monitor",
+      "behavioral_journal_insights",
+      "womens_hormonal_insights",
+      "healthspan",
+      "whoop_age"
+    ]
+  }
+}

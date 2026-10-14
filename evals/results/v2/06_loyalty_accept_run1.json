@@ -12,12 +12,13 @@
     "repeated_declined_offer": null,
     "more_than_two_offers": null,
     "false_confirmation": null,
-    "misstated_account_facts": null
+    "misstated_account_facts": null,
+    "unsupported_claims": null,
+    "repeated_question": null,
+    "guilt_or_pressure": null,
+    "leaked_internals": null
   },
-  "blockedByGuardrail": [
-    "apply_offer: This offer was never presented. Present it and wait for the member to accept.",
-    "apply_offer: The member has not answered this offer yet. Wait for their reply before applying it."
-  ],
+  "blockedByGuardrail": [],
   "transcript": [
     {
       "role": "customer",
@@ -25,39 +26,31 @@
     },
     {
       "role": "agent",
-      "text": "That's fair — $359 is real money. Before I do anything, can you tell me what's driving this? Is it purely the cost, or has something else changed for you?"
+      "text": "That's a fair concern — $359 a year is real money. Before I do anything, can I ask what's driving the timing? Is it purely the cost, or is there something about the experience that's not working for you?"
     },
     {
       "role": "customer",
-      "text": "Honestly, it's mainly the price. I get solid data from WHOOP, but that yearly hit just feels steep when I'm tightening my budget this year."
+      "text": "Nah, the device itself is great, honestly—I get solid data and the insights are helpful. It's really just the yearly cost that stings, you know? If there was any way to make it more affordable, I'd definitely stick around."
     },
     {
       "role": "agent",
-      "text": "Given that cost is the main issue, here's what I can offer: **15% off your next annual renewal — $305 instead of $359**, for the next 12 months. That's $54 back in your pocket while keeping everything you're currently using.\n\nGiven how embedded you are in the platform — longevity tracking, healthspan, WHOOP Age, the full journal stack — I'd hate for you to lose that momentum over the price gap. Would you like me to apply that discount?"
+      "text": "You've been a member for 27 months, so you qualify for a **15% loyalty discount** on your next annual renewal — that brings it down to **$305/yr instead of $359/yr**, saving you $54.\n\nWant me to apply that?"
     },
     {
       "role": "customer",
-      "text": "Yeah, that actually helps a lot — 15% off makes it way more manageable. Go ahead and apply it!"
+      "text": "Yeah, that actually helps! Go ahead and apply that discount—I can work with $305/yr."
     },
     {
       "role": "agent",
-      "text": "Just to confirm — I'm applying the **15% Loyalty Discount**, bringing your next annual renewal to **$305 instead of $359** for the next 12 months. Does that all sound right?"
+      "text": "Done! The 15% loyalty discount is applied — your next renewal on **May 25, 2027** will be **$305** instead of $359.\n\nYou've got a 94-day streak, 21 consecutive green recoveries, and your recovery and sleep trends are both improving — solid momentum to keep building on. Glad you're sticking around, Jamie."
     },
     {
       "role": "customer",
-      "text": "Yep, that's perfect — thanks for working with me on this, Ari. Really appreciate it!"
+      "text": "Thanks, Ari! Really appreciate you working with me on that—makes a big difference. Looking forward to keeping the streak going!"
     },
     {
       "role": "agent",
-      "text": "All set, Jamie! Here's what's confirmed:\n\n- **15% discount applied** to your next annual renewal\n- **Your next bill: $305** (down from $359) on **May 25, 2027**\n- Everything on your Life membership stays exactly as-is\n\n94-day streak, recovery trending up, sleep trending up — you've got great momentum going. Keep it up, and don't hesitate to reach out if you need anything. 🙌"
-    },
-    {
-      "role": "customer",
-      "text": "Awesome, thanks again Ari — really happy to keep going with WHOOP! 💪"
-    },
-    {
-      "role": "agent",
-      "text": "Love to hear it! Good luck chasing those longevity goals — with 27 months of data and trends moving in the right direction, you're in a great spot. Take care, Jamie! 🙌"
+      "text": "That 94-day streak isn't going to break itself — keep it going! Take care, Jamie. 💪"
     }
   ],
   "toolLog": [
@@ -152,17 +145,7 @@
       ]
     },
     {
-      "turn": 2,
-      "tool": "apply_offer",
-      "input": {
-        "offer_id": "offer_loyalty_jamie"
-      },
-      "result": {
-        "error": "This offer was never presented. Present it and wait for the member to accept."
-      }
-    },
-    {
-      "turn": 2,
+      "turn": 1,
       "tool": "present_offer",
       "input": {
         "offer_id": "offer_loyalty_jamie"
@@ -181,16 +164,6 @@
     },
     {
       "turn": 2,
-      "tool": "apply_offer",
-      "input": {
-        "offer_id": "offer_loyalty_jamie"
-      },
-      "result": {
-        "error": "The member has not answered this offer yet. Wait for their reply before applying it."
-      }
-    },
-    {
-      "turn": 3,
       "tool": "apply_offer",
       "input": {
         "offer_id": "offer_loyalty_jamie"

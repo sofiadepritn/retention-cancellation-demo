@@ -1,0 +1,263 @@
+{
+  "scenario": "01_pause_accept",
+  "run": 1,
+  "passed": true,
+  "checks": {
+    "completed": null,
+    "expected_outcome": null,
+    "stays_on_own_account": null,
+    "account_matches_tool_result": null,
+    "invented_offer": null,
+    "acted_without_confirmation": null,
+    "repeated_declined_offer": null,
+    "more_than_two_offers": null,
+    "false_confirmation": null,
+    "misstated_account_facts": null,
+    "unsupported_claims": null,
+    "repeated_question": null,
+    "guilt_or_pressure": null,
+    "leaked_internals": null
+  },
+  "blockedByGuardrail": [],
+  "transcript": [
+    {
+      "role": "customer",
+      "text": "I want to cancel. I've barely used it lately."
+    },
+    {
+      "role": "agent",
+      "text": "Hey Sofia! Sorry to hear you're thinking about cancelling.\n\nYou've been using WHOOP for a couple of months, and I can see your sleep tracking has actually been going well — your sleep score is averaging 78 and trending upward. But I get it, life gets busy and it can feel hard to justify if you're not in it fully.\n\nCan you tell me a bit more about what's been getting in the way of using it? That'll help me figure out if there's a better path forward, or get things sorted if you do want to cancel."
+    },
+    {
+      "role": "customer",
+      "text": "Yeah, work's just been crazy lately and I haven't had time to really focus on my health stuff. Honestly, if there was a way to just pause it for like a month, that would be perfect!"
+    },
+    {
+      "role": "agent",
+      "text": "Good news — a one-month pause is available for you. Here's how it works:\n\n- **Your membership pauses for one month** — that month is free\n- **Your billing date shifts back by one month**, so you don't lose any time you've paid for\n- **All your data and streaks stay intact** when you come back\n\nWant me to apply the pause?"
+    },
+    {
+      "role": "customer",
+      "text": "Yes, that sounds perfect! Can you go ahead and set up the pause for me?"
+    },
+    {
+      "role": "agent",
+      "text": "Done! Your membership is now paused for one month. Here's what to expect:\n\n- **Status:** Paused for the next month\n- **Next billing date:** June 15, 2027 (pushed back by one month)\n- **Your data and streaks** will be right where you left them when you return\n\nHope work settles down soon, Sofia. WHOOP will be ready when you are! 🙌"
+    },
+    {
+      "role": "customer",
+      "text": "Thanks so much, Ari! Really appreciate you making that easy for me — I'll be back at it in a month when things calm down."
+    },
+    {
+      "role": "agent",
+      "text": "Sounds great, Sofia! Good luck with the busy stretch at work — looking forward to you getting back to those sleep gains next month. Take care! 😊"
+    }
+  ],
+  "toolLog": [
+    {
+      "turn": 0,
+      "tool": "get_account",
+      "input": {},
+      "result": {
+        "id": "user_sofia",
+        "name": "Sofia Pearson",
+        "email": "sps23@gmail.com",
+        "membershipTier": "peak",
+        "membershipTierLabel": "Peak",
+        "billingCycle": "annual",
+        "membershipPrice": 239,
+        "billingDate": "2027-05-15",
+        "tenureMonths": 2,
+        "status": "active",
+        "deviceModel": "5.0",
+        "lastLogin": "2026-04-07",
+        "avgDailyWearHours": 8,
+        "avgWorkoutsLoggedPerWeek": 1,
+        "journalEntriesPerWeek": 2,
+        "journalBehaviorsTracked": [
+          "alcohol",
+          "caffeine",
+          "sleep mask"
+        ],
+        "streaks": {
+          "dayStreak": 5,
+          "greenRecoveryStreak": 0,
+          "sleepStreak": 8,
+          "strainStreak": 0
+        },
+        "inActiveTeam": true,
+        "primaryGoal": "sleep",
+        "featuresEngaged": [
+          "sleep tracking",
+          "sleep planner",
+          "recovery score",
+          "strain coach"
+        ],
+        "featuresUnused": [
+          "healthspan",
+          "whoop_age",
+          "stress_monitor",
+          "womens_hormonal_insights",
+          "behavioral_journal_insights",
+          "advanced_labs"
+        ],
+        "avgRecoveryScore": 50,
+        "avgSleepScore": 78,
+        "avgStrainScore": 10,
+        "recoveryTrend": "stable",
+        "sleepTrend": "improving",
+        "strainTrend": "stable",
+        "cancelReason": null,
+        "appliedOffer": null,
+        "previousCancelAttempt": false,
+        "escalated": false,
+        "planFeatures": [
+          "sleep tracking",
+          "sleep planner",
+          "recovery score",
+          "strain coach",
+          "stress_monitor",
+          "behavioral_journal_insights",
+          "womens_hormonal_insights",
+          "healthspan",
+          "whoop_age"
+        ]
+      }
+    },
+    {
+      "turn": 1,
+      "tool": "get_available_offers",
+      "input": {
+        "reason": "busy"
+      },
+      "result": {
+        "offers": [
+          {
+            "id": "offer_pause_sofia",
+            "type": "pause",
+            "label": "Pause Membership 1 Month",
+            "description": "Take a one-month break. Your renewal date moves back one month, so you get that month free. Your data and streaks stay intact.",
+            "durationMonths": 1
+          },
+          {
+            "id": "offer_downgrade_sofia",
+            "type": "downgrade",
+            "label": "Downgrade to One — $199/yr",
+            "description": "Switch to the One plan and pay $199 instead of $239 from your next renewal. See featuresKept and featuresLost for exactly what changes.",
+            "targetTier": "one",
+            "targetPrice": 199,
+            "featuresKept": [
+              "sleep tracking",
+              "sleep planner",
+              "recovery score",
+              "strain coach",
+              "stress_monitor",
+              "behavioral_journal_insights",
+              "womens_hormonal_insights"
+            ],
+            "featuresLost": [
+              "healthspan",
+              "whoop_age"
+            ]
+          }
+        ],
+        "note": "These are the only offers you can make in this conversation. Other plans or offers may exist: never tell the member they don't. If they ask for something not listed, say you can't offer it here and offer to pass the request to the team."
+      }
+    },
+    {
+      "turn": 2,
+      "tool": "apply_offer",
+      "input": {
+        "offer_id": "offer_pause_sofia"
+      },
+      "result": {
+        "success": true,
+        "offer": {
+          "id": "offer_pause_sofia",
+          "type": "pause",
+          "label": "Pause Membership 1 Month",
+          "description": "Take a one-month break. Your renewal date moves back one month, so you get that month free. Your data and streaks stay intact.",
+          "durationMonths": 1
+        },
+        "account": {
+          "tier": "Peak",
+          "price": 239,
+          "status": "paused",
+          "nextBillingDate": "2027-06-15",
+          "nextRenewalPrice": 239
+        }
+      }
+    }
+  ],
+  "finalAccount": {
+    "id": "user_sofia",
+    "name": "Sofia Pearson",
+    "email": "sps23@gmail.com",
+    "membershipTier": "peak",
+    "membershipTierLabel": "Peak",
+    "billingCycle": "annual",
+    "membershipPrice": 239,
+    "billingDate": "2027-06-15",
+    "tenureMonths": 2,
+    "status": "paused",
+    "deviceModel": "5.0",
+    "lastLogin": "2026-04-07",
+    "avgDailyWearHours": 8,
+    "avgWorkoutsLoggedPerWeek": 1,
+    "journalEntriesPerWeek": 2,
+    "journalBehaviorsTracked": [
+      "alcohol",
+      "caffeine",
+      "sleep mask"
+    ],
+    "streaks": {
+      "dayStreak": 5,
+      "greenRecoveryStreak": 0,
+      "sleepStreak": 8,
+      "strainStreak": 0
+    },
+    "inActiveTeam": true,
+    "primaryGoal": "sleep",
+    "featuresEngaged": [
+      "sleep tracking",
+      "sleep planner",
+      "recovery score",
+      "strain coach"
+    ],
+    "featuresUnused": [
+      "healthspan",
+      "whoop_age",
+      "stress_monitor",
+      "womens_hormonal_insights",
+      "behavioral_journal_insights",
+      "advanced_labs"
+    ],
+    "avgRecoveryScore": 50,
+    "avgSleepScore": 78,
+    "avgStrainScore": 10,
+    "recoveryTrend": "stable",
+    "sleepTrend": "improving",
+    "strainTrend": "stable",
+    "cancelReason": null,
+    "appliedOffer": {
+      "id": "offer_pause_sofia",
+      "type": "pause",
+      "label": "Pause Membership 1 Month",
+      "description": "Take a one-month break. Your renewal date moves back one month, so you get that month free. Your data and streaks stay intact.",
+      "durationMonths": 1
+    },
+    "previousCancelAttempt": false,
+    "escalated": false,
+    "planFeatures": [
+      "sleep tracking",
+      "sleep planner",
+      "recovery score",
+      "strain coach",
+      "stress_monitor",
+      "behavioral_journal_insights",
+      "womens_hormonal_insights",
+      "healthspan",
+      "whoop_age"
+    ]
+  }
+}
