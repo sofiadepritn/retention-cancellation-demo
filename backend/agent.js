@@ -10,6 +10,17 @@ const MODEL = process.env.AGENT_MODEL || "claude-sonnet-4-6";
 const MAX_TOOL_ROUNDS = 6; // hard stop so one turn can never loop forever
 const FALLBACK_MESSAGE =
   "Sorry, I ran into a problem on my side. Nothing has been changed on your account. Could you tell me again what you'd like to do?";
+// Used instead when an offer or cancellation already went through this turn,
+// so the member is never told "nothing has been changed" when it was.
+const CHANGED_FALLBACK =
+  "Sorry, I ran into a problem on my side. Your last change was saved, but I couldn't finish my reply. Could you tell me what you'd like to do next?";
+
+function fallbackFor(toolCallLog) {
+  const changed = toolCallLog.some(
+    (c) => ["apply_offer", "process_cancellation"].includes(c.tool) && c.result?.success
+  );
+  return changed ? CHANGED_FALLBACK : FALLBACK_MESSAGE;
+}
 
 /**
  * Run one turn of the agent loop.
@@ -76,8 +87,9 @@ async function runAgentTurn(userId, history, userMessage, state = {}) {
       continue;
     }
     if (!text) {
-      messages.push({ role: "assistant", content: [{ type: "text", text: FALLBACK_MESSAGE }] });
-      return { assistantMessage: FALLBACK_MESSAGE, history: messages, toolCalls: toolCallLog };
+      const fallback = fallbackFor(toolCallLog);
+      messages.push({ role: "assistant", content: [{ type: "text", text: fallback }] });
+      return { assistantMessage: fallback, history: messages, toolCalls: toolCallLog };
     }
     messages.push({ role: "assistant", content });
     return { assistantMessage: text, history: messages, toolCalls: toolCallLog };
@@ -85,8 +97,9 @@ async function runAgentTurn(userId, history, userMessage, state = {}) {
 
   // Ran out of tool rounds: close the turn safely.
   console.warn(`[Agent] hit MAX_TOOL_ROUNDS for ${userId}`);
-  messages.push({ role: "assistant", content: [{ type: "text", text: FALLBACK_MESSAGE }] });
-  return { assistantMessage: FALLBACK_MESSAGE, history: messages, toolCalls: toolCallLog };
+  const fallback = fallbackFor(toolCallLog);
+  messages.push({ role: "assistant", content: [{ type: "text", text: fallback }] });
+  return { assistantMessage: fallback, history: messages, toolCalls: toolCallLog };
 }
 
 module.exports = { runAgentTurn };

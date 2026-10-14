@@ -28,3 +28,9 @@ EVAL_BACKEND=/tmp/old/backend node evals/run.js --label old --runs 2
 ```
 
 The judge is a model and can miss things (it missed most wrong "N years" tenure claims in v1), so read transcripts too.
+
+Code-only tests for the error replies (no API key needed):
+
+```
+node --test evals/fallback.test.js
+```
