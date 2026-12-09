@@ -120,9 +120,14 @@ function ToolBadge({ toolCalls }) {
         <div style={{ marginTop: 6, background: "#0F1E24", border: `1px solid ${C.border}`, borderRadius: 8, padding: 12, fontSize: 10, fontFamily: "monospace", maxWidth: 340 }}>
           {toolCalls.map((tc, i) => (
             <div key={i} style={{ marginBottom: i < toolCalls.length - 1 ? 10 : 0, paddingBottom: i < toolCalls.length - 1 ? 10 : 0, borderBottom: i < toolCalls.length - 1 ? `1px solid ${C.border}` : "none" }}>
-              <div style={{ color: C.recovery, marginBottom: 3, fontWeight: 700 }}>{tc.tool}</div>
+              <div style={{ color: tc.result?.error ? "#FF6B6B" : C.recovery, marginBottom: 3, fontWeight: 700 }}>
+                {tc.tool}{tc.result?.error ? "  ·  BLOCKED" : ""}
+              </div>
               <div style={{ color: C.textMuted, marginBottom: 2 }}>IN → {JSON.stringify(tc.input)}</div>
-              <div style={{ color: C.strain }}> OUT → {JSON.stringify(tc.result).slice(0, 120)}...</div>
+              {/* Full output (v2 cut it at 120 characters, hiding e.g. the new tier after a downgrade) */}
+              <pre style={{ color: tc.result?.error ? "#FF6B6B" : C.strain, margin: 0, whiteSpace: "pre-wrap", wordBreak: "break-word", maxHeight: 220, overflowY: "auto", fontFamily: "monospace", fontSize: 10 }}>
+                OUT → {JSON.stringify(tc.result, null, 2)}
+              </pre>
             </div>
           ))}
         </div>

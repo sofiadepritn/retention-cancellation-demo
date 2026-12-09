@@ -12,8 +12,8 @@ const accounts = {
   membershipTierLabel: "Peak",
   billingCycle: "annual",
   membershipPrice: 239,
-  billingDate: "2026-05-15",
-  tenure: 2,
+  billingDate: "2027-05-15",
+  tenureMonths: 2, // v1 was "tenure", with no unit: the agent read 2 as "two years"
   status: "active",
   deviceModel: "5.0",
 
@@ -72,8 +72,8 @@ const accounts = {
   membershipTierLabel: "One",
   billingCycle: "annual",
   membershipPrice: 199,
-  billingDate: "2026-06-10",
-  tenure: 3,
+  billingDate: "2027-06-10",
+  tenureMonths: 3,
   status: "active",
   deviceModel: "5.0",
 
@@ -130,8 +130,8 @@ const accounts = {
   membershipTierLabel: "Life",
   billingCycle: "annual",
   membershipPrice: 359,
-  billingDate: "2026-05-25",
-  tenure: 27,
+  billingDate: "2027-05-25",
+  tenureMonths: 27,
   status: "active",
   deviceModel: "MG",
 
@@ -196,20 +196,28 @@ const accounts = {
 },
 };
 
+// What each tier includes. MOCK DATA for this project: check WHOOP's
+// current plans before presenting any of this as real.
+const TIER_FEATURES = {
+  one: ["sleep tracking", "sleep planner", "recovery score", "strain coach", "stress_monitor", "behavioral_journal_insights", "womens_hormonal_insights"],
+  peak: ["sleep tracking", "sleep planner", "recovery score", "strain coach", "stress_monitor", "behavioral_journal_insights", "womens_hormonal_insights", "healthspan", "whoop_age"],
+  life: ["sleep tracking", "sleep planner", "recovery score", "strain coach", "stress_monitor", "behavioral_journal_insights", "womens_hormonal_insights", "healthspan", "whoop_age", "advanced_labs"],
+};
+
 const offers = {
   "user_sofia": [
     {
       id: "offer_pause_sofia",
       type: "pause",
       label: "Pause Membership 1 Month",
-      description: "Take a one month break — no charge, your data and streaks stay intact and you can resume anytime.",
+      description: "Take a one-month break. Your renewal date moves back one month, so you get that month free. Your data and streaks stay intact.",
       durationMonths: 1,
     },
     {
       id: "offer_downgrade_sofia",
       type: "downgrade",
       label: "Downgrade to One — $199/yr",
-      description: "Drop to the One plan and save $40 a year. You keep sleep tracking, recovery, and strain — the core features you use most.",
+      description: "Switch to the One plan and pay $199 instead of $239 from your next renewal. See featuresKept and featuresLost for exactly what changes.",
       targetTier: "one",
       targetPrice: 199,
     },
@@ -225,16 +233,17 @@ const offers = {
     {
       id: "offer_discount_marcus",
       type: "discount",
-      label: "20% Off for 3 Months",
-      description: "Stay on the One plan at 20% off — just $159/yr equivalent for the next 3 months while you keep building momentum.",
+      label: "20% Off Your Next Renewal",
+      // v2 said "20% off for 3 months", which saves an annual member nothing.
+      description: "Stay on the One plan and pay $159 instead of $199 at your next annual renewal.",
       discountPercent: 20,
-      durationMonths: 3,
+      durationMonths: 12,
     },
     {
       id: "offer_pause_marcus",
       type: "pause",
       label: "Pause Membership 1 Month",
-      description: "Pause for a month at no charge — your streak and data stay exactly where they are.",
+      description: "Take a one-month break. Your renewal date moves back one month, so you get that month free. Your streak and data stay where they are.",
       durationMonths: 1,
     },
   ],
@@ -258,43 +267,87 @@ const offers = {
 };
 
 function getAccount(userId) {
-  return accounts[userId] || null;
+  const account = accounts[userId];
+  if (!account) return null;
+  // Computed, so it always matches the current tier.
+  return { ...account, planFeatures: TIER_FEATURES[account.membershipTier] || [] };
 }
 
 function getAvailableOffers(userId) {
-  return offers[userId] || [];
+  const account = accounts[userId];
+  return (offers[userId] || []).map((offer) => {
+    if (offer.type !== "downgrade" || !account) return offer;
+    const current = TIER_FEATURES[account.membershipTier] || [];
+    const target = TIER_FEATURES[offer.targetTier] || [];
+    return {
+      ...offer,
+      featuresKept: current.filter((f) => target.includes(f)),
+      featuresLost: current.filter((f) => !target.includes(f)),
+    };
+  });
+}
+
+function addMonths(isoDate, months) {
+  const d = new Date(`${isoDate}T00:00:00Z`);
+  d.setUTCMonth(d.getUTCMonth() + months);
+  return d.toISOString().split("T")[0];
 }
 
 function applyOffer(userId, offerId) {
+  const account = accounts[userId];
+  if (!account) return { success: false, message: "Account not found." };
+  if (account.status === "cancelled") return { success: false, message: "Account is already cancelled." };
+  if (account.appliedOffer) return { success: false, message: `An offer is already applied: ${account.appliedOffer.label}.` };
+
   const offer = (offers[userId] || []).find((o) => o.id === offerId);
   if (!offer) return { success: false, message: "Offer not found." };
-  accounts[userId].appliedOffer = offer;
+
+  account.appliedOffer = offer;
   if (offer.type === "downgrade") {
-    accounts[userId].plan = offer.targetPlan;
-    accounts[userId].monthlyPrice = offer.targetPrice;
+    // v1 bug: wrote to account.plan / account.monthlyPrice from offer.targetPlan,
+    // none of which exist, so the tier never changed.
+    account.membershipTier = offer.targetTier;
+    account.membershipTierLabel = offer.targetTier.charAt(0).toUpperCase() + offer.targetTier.slice(1);
+    account.membershipPrice = offer.targetPrice;
   }
   if (offer.type === "pause") {
-    accounts[userId].status = "paused";
+    account.status = "paused";
+    account.billingDate = addMonths(account.billingDate, offer.durationMonths || 1);
   }
-  return { success: true, offer };
-}
-
-function processCancellation(userId, reason) {
-  if (!accounts[userId]) return { success: false, message: "Account not found." };
-  accounts[userId].status = "cancelled";
-  accounts[userId].cancelReason = reason;
+  if (offer.type === "discount") {
+    account.nextRenewalPrice = Math.round(account.membershipPrice * (1 - offer.discountPercent / 100));
+  }
   return {
     success: true,
-    effectiveDate: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000)
-      .toISOString().split("T")[0],
+    offer,
+    account: {
+      tier: account.membershipTierLabel,
+      price: account.membershipPrice,
+      status: account.status,
+      nextBillingDate: account.billingDate,
+      nextRenewalPrice: account.nextRenewalPrice ?? account.membershipPrice,
+    },
   };
 }
 
-function flagForEscalation(userId, reason) {
-  if (!accounts[userId]) return { success: false };
-  accounts[userId].escalated = true;
-  accounts[userId].escalationReason = reason;
-  return { success: true };
+function processCancellation(userId, reason) {
+  const account = accounts[userId];
+  if (!account) return { success: false, message: "Account not found." };
+  if (account.status === "cancelled") return { success: false, message: "Account is already cancelled." };
+  // v1 bug: effective date was "today + 30 days", unrelated to the plan.
+  // Annual plans stay active until the end of the period already paid for.
+  account.status = "cancelled";
+  account.cancelReason = reason;
+  account.cancellationEffectiveDate = account.billingDate;
+  return { success: true, effectiveDate: account.billingDate, renews: false };
+}
+
+function flagForEscalation(userId, handoff) {
+  const account = accounts[userId];
+  if (!account) return { success: false, message: "Account not found." };
+  account.escalated = true;
+  account.escalationHandoff = handoff;
+  return { success: true, handoff };
 }
 
 module.exports = { 

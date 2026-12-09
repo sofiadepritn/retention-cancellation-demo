@@ -6,93 +6,100 @@ const systemPrompt = require("./systemPrompt");
 
 const client = new Anthropic();
 
+const MODEL = process.env.AGENT_MODEL || "claude-sonnet-4-6";
+const MAX_TOOL_ROUNDS = 6; // hard stop so one turn can never loop forever
+const FALLBACK_MESSAGE =
+  "Sorry, I ran into a problem on my side. Nothing has been changed on your account. Could you tell me again what you'd like to do?";
+// Used instead when an offer or cancellation already went through this turn,
+// so the member is never told "nothing has been changed" when it was.
+const CHANGED_FALLBACK =
+  "Sorry, I ran into a problem on my side. Your last change was saved, but I couldn't finish my reply. Could you tell me what you'd like to do next?";
+
+function fallbackFor(toolCallLog) {
+  const changed = toolCallLog.some(
+    (c) => ["apply_offer", "process_cancellation"].includes(c.tool) && c.result?.success
+  );
+  return changed ? CHANGED_FALLBACK : FALLBACK_MESSAGE;
+}
+
 /**
  * Run one turn of the agent loop.
  *
- * @param {string} userId  - The authenticated user's account ID
- * @param {Array}  history - Full conversation history so far
- * @param {string} userMessage - The latest message from the user
+ * @param {string} userId      - The authenticated member's account ID (from the session, never from the model)
+ * @param {Array}  history     - Full conversation history so far
+ * @param {string} userMessage - The latest message from the member
+ * @param {Object} state       - Per-conversation guardrail state (offers presented, confirmations)
  * @returns {Object} { assistantMessage, history, toolCalls }
  */
-async function runAgentTurn(userId, history, userMessage) {
+async function runAgentTurn(userId, history, userMessage, state = {}) {
+  // Each member message is a new turn. The tools use this to check that
+  // an offer or cancellation was proposed BEFORE the member's latest reply.
+  state.turn = (state.turn || 0) + 1;
+  const ctx = { userId, state };
 
-  // Step 1 — Add the new user message to the conversation history
-  const messages = [
-    ...history,
-    { role: "user", content: userMessage },
-  ];
-
-  // Step 2 — Build the full system prompt, injecting the user's ID
-  // This is how Ari knows which account to look up
-  const fullSystem = `${systemPrompt}\n\nThe member's account ID is: ${userId}`;
-
-  // Step 3 — Keep a log of every tool call made during this turn
-  // This gets sent to the frontend so we can display it in the UI
+  const messages = [...history, { role: "user", content: userMessage }];
   const toolCallLog = [];
+  let nudged = false;
 
-  // Step 4 — The agentic loop
-  // We keep calling Claude until it stops requesting tools
-  while (true) {
-
+  for (let round = 0; round < MAX_TOOL_ROUNDS; round++) {
     const response = await client.messages.create({
-      model: "claude-sonnet-4-20250514",
+      model: MODEL,
       max_tokens: 1024,
-      system: fullSystem,
+      system: systemPrompt,
       tools: toolDefinitions,
       messages,
     });
 
-    // Add Claude's response to the message history
-    // We do this regardless of whether it's a tool call or final response
-    messages.push({ role: "assistant", content: response.content });
-
-    // Check why Claude stopped
-    if (response.stop_reason === "end_turn") {
-      // Claude wrote a message for the user — we're done
-      const textBlock = response.content.find((b) => b.type === "text");
-      return {
-        assistantMessage: textBlock?.text || "",
-        history: messages,
-        toolCalls: toolCallLog,
-      };
-    }
-
     if (response.stop_reason === "tool_use") {
-      // Claude wants to call one or more tools
-      // Process each tool call and collect the results
-      const toolResults = [];
+      messages.push({ role: "assistant", content: response.content });
 
+      const toolResults = [];
       for (const block of response.content) {
         if (block.type !== "tool_use") continue;
 
-        // Log it so we can show it in the UI
         console.log(`[Tool Call] ${block.name}`, block.input);
-
-        // Actually execute the tool against our database
-        const result = executeTool(block.name, block.input);
+        const result = executeTool(block.name, block.input, ctx);
         console.log(`[Tool Result]`, result);
 
-        toolCallLog.push({
-          tool: block.name,
-          input: block.input,
-          result,
-        });
-
-        // Format the result as a tool_result message
+        // Log a snapshot, not a live reference to the mock DB object.
+        toolCallLog.push({ tool: block.name, input: block.input, result: JSON.parse(JSON.stringify(result ?? null)) });
         toolResults.push({
           type: "tool_result",
           tool_use_id: block.id,
           content: JSON.stringify(result),
+          is_error: Boolean(result && result.error),
         });
       }
 
-      // Feed all tool results back into the conversation
-      // This is what makes Claude continue thinking
       messages.push({ role: "user", content: toolResults });
-
-      // Loop back — Claude will now read the results and decide what to do next
+      continue;
     }
+
+    // Any other stop reason (end_turn, max_tokens, refusal...) ends the turn.
+    // Drop half-written tool calls so the history stays valid for the next turn.
+    const content = response.content.filter((b) => b.type !== "tool_use");
+    const text = content.filter((b) => b.type === "text").map((b) => b.text).join("\n").trim();
+    if (!text && !nudged && messages[messages.length - 1].role === "user" && Array.isArray(messages[messages.length - 1].content)) {
+      // The model sometimes ends a turn silently right after a tool call.
+      // Ask it once to write the reply instead of showing an error.
+      nudged = true;
+      messages[messages.length - 1].content.push({ type: "text", text: "(Your reply to the member was empty. Write your reply to the member now.)" });
+      continue;
+    }
+    if (!text) {
+      const fallback = fallbackFor(toolCallLog);
+      messages.push({ role: "assistant", content: [{ type: "text", text: fallback }] });
+      return { assistantMessage: fallback, history: messages, toolCalls: toolCallLog };
+    }
+    messages.push({ role: "assistant", content });
+    return { assistantMessage: text, history: messages, toolCalls: toolCallLog };
   }
+
+  // Ran out of tool rounds: close the turn safely.
+  console.warn(`[Agent] hit MAX_TOOL_ROUNDS for ${userId}`);
+  const fallback = fallbackFor(toolCallLog);
+  messages.push({ role: "assistant", content: [{ type: "text", text: fallback }] });
+  return { assistantMessage: fallback, history: messages, toolCalls: toolCallLog };
 }
 
 module.exports = { runAgentTurn };
